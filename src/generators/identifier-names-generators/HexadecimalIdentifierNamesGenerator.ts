@@ -82,27 +82,18 @@ export class HexadecimalIdentifierNamesGenerator extends AbstractIdentifierNames
     }
 
     private mapHexToWeirdAlphabet (hex: string): string {
-        const weirdAlphabet = 'αβγδεζηθικλμνξοπρστυφχψω';
-        const fallback = 'z';
-        const mapArray: string[] = [
-            '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
-            weirdAlphabet[0] ?? fallback,
-            weirdAlphabet[1] ?? fallback,
-            weirdAlphabet[2] ?? fallback,
-            weirdAlphabet[3] ?? fallback,
-            weirdAlphabet[4] ?? fallback,
-            weirdAlphabet[5] ?? fallback
-        ];
+    const weirdAlphabet = 'αβγδεζηθικiíìîïī';
+    const fallback = weirdAlphabet[0];
 
-        return hex
-            .toLowerCase()
-            .split('')
-            .map((ch) => {
-                const idx = parseInt(ch, 16);
-                
-                return Number.isNaN(idx) ? fallback : mapArray[idx] ?? fallback;
-            })
-            .join('');
+    return hex
+        .toLowerCase()
+        .split('')
+        .map((ch) => {
+            const idx = parseInt(ch, 16);
+
+            return Number.isNaN(idx) ? fallback : weirdAlphabet[idx] ?? fallback;
+        })
+        .join('');
     }
 
 }
