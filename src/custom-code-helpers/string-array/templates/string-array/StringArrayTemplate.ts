@@ -4,7 +4,12 @@
 export function StringArrayTemplate (): string {
     return `
         function {stringArrayFunctionName} () {
-            return [{stringArrayStorageItems}];
+            let {stringArrayName} = null;
+            {stringArrayFunctionName} = function () {
+                return {stringArrayName};
+            };
+            {stringArrayName} = [{stringArrayStorageItems}];
+            return {stringArrayFunctionName}();
         }
     `;
 }
