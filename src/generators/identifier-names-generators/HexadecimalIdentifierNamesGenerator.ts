@@ -42,7 +42,7 @@ export class HexadecimalIdentifierNamesGenerator extends AbstractIdentifierNames
             + prefixLength;
         const baseIdentifierName: string = hexadecimalNumber.slice(0, baseNameLength);
         const weirdIdentifierCore: string = this.mapHexToWeirdAlphabet(baseIdentifierName);
-        const identifierName: string = `_${weirdIdentifierCore}`;
+        const identifierName: string = `${weirdIdentifierCore}`;
 
         if (!this.isValidIdentifierName(identifierName)) {
             return this.generateNext(nameLength);
@@ -60,7 +60,7 @@ export class HexadecimalIdentifierNamesGenerator extends AbstractIdentifierNames
     public generateForGlobalScope (nameLength?: number): string {
         const identifierName: string = this.generateNext(nameLength);
 
-        return `${this.options.identifiersPrefix}${identifierName}`.replace('__', '_');
+        return `${identifierName}`.replace('__', '_');
     }
 
     /**
