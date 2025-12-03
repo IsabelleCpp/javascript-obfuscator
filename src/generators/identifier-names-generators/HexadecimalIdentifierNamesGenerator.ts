@@ -82,7 +82,12 @@ export class HexadecimalIdentifierNamesGenerator extends AbstractIdentifierNames
     }
 
     private mapHexToWeirdAlphabet (hex: string): string {
-    const weirdAlphabet = 'αβγδεζηθικiíìîïī';
+    const weirdAlphabet = [
+        'i', 'í', 'ì', 'î',
+        'ï', 'ī', 'ĩ', 'į',
+        'ı', 'ĭ', 'ȉ', 'ȋ',
+        'i', 'í', 'ì', 'î'
+    ];
     const fallback = weirdAlphabet[0];
 
     return hex
