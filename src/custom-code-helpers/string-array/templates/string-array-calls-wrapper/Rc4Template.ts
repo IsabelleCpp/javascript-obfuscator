@@ -3,37 +3,20 @@
  */
 export function Rc4Template (): string {
     return `
-        const {rc4FunctionName} = function (str, key) {
-            let s = [], j = 0, x, output = '';
-           
-            str = {atobFunctionName}(str);
-                
-            let i;
-                    	        
-            for (i = 0; i < 256; i++) {
-                s[i] = i;
-            }
- 
-            for (i = 0; i < 256; i++) {
-                j = (j + s[i] + key.charCodeAt(i % key.length)) % 256;
-                x = s[i];
-                s[i] = s[j];
-                s[j] = x;
-            }
-            
-            i = 0;
-            j = 0;
-            
-            for (let y = 0; y < str.length; y++) {
-                i = (i + 1) % 256;
-                j = (j + s[i]) % 256;
-                x = s[i];
-                s[i] = s[j];
-                s[j] = x;
-                output += String.fromCharCode(str.charCodeAt(y) ^ s[(s[i] + s[j]) % 256]);
-            }
-                      
-            return output;
-        }
+        (function () {
+            const _fragments = [
+                'return function(s,k){',
+                's = s.split(\"\").join(\"\");',
+                'var box = new Array(256); for(var i=0;i<256;i++)box[i]=i;',
+                'var j=0; for(i=0;i<256;i++){ j=(j+box[i]+k.charCodeAt(i%k.length))%256; var x=box[i]; box[i]=box[j]; box[j]=x; }',
+                'var out=\"\"; var i=0; j=0;',
+                'for(var y=0;y<s.length;y++){ i=(i+1)%256; j=(j+box[i])%256; var x=box[i]; box[i]=box[j]; box[j]=x; out += String.fromCharCode(s.charCodeAt(y) ^ box[(box[i]+box[j])%256]); }',
+                'return out;',
+                '};'
+            ];
+            const _factory = new Function(_fragments.join(''));
+            const {rc4FunctionName} = _factory();
+            window['{rc4FunctionName}'] = {rc4FunctionName};
+        })();
     `;
 }

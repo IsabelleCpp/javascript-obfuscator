@@ -41,7 +41,8 @@ export class HexadecimalIdentifierNamesGenerator extends AbstractIdentifierNames
         const baseNameLength: number = (nameLength ?? HexadecimalIdentifierNamesGenerator.baseIdentifierNameLength)
             + prefixLength;
         const baseIdentifierName: string = hexadecimalNumber.slice(0, baseNameLength);
-        const identifierName: string = `_${baseIdentifierName}`;
+        const weirdIdentifierCore: string = this.mapHexToWeirdAlphabet(baseIdentifierName);
+        const identifierName: string = `_${weirdIdentifierCore}`;
 
         if (!this.isValidIdentifierName(identifierName)) {
             return this.generateNext(nameLength);
@@ -79,4 +80,29 @@ export class HexadecimalIdentifierNamesGenerator extends AbstractIdentifierNames
     public generateForLabel (label: string, nameLength?: number): string {
         return this.generateNext(nameLength);
     }
+
+    private mapHexToWeirdAlphabet (hex: string): string {
+        const weirdAlphabet = 'αβγδεζηθικλμνξοπρστυφχψω';
+        const fallback = 'z';
+        const mapArray: string[] = [
+            '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
+            weirdAlphabet[0] ?? fallback,
+            weirdAlphabet[1] ?? fallback,
+            weirdAlphabet[2] ?? fallback,
+            weirdAlphabet[3] ?? fallback,
+            weirdAlphabet[4] ?? fallback,
+            weirdAlphabet[5] ?? fallback
+        ];
+
+        return hex
+            .toLowerCase()
+            .split('')
+            .map((ch) => {
+                const idx = parseInt(ch, 16);
+                
+                return Number.isNaN(idx) ? fallback : mapArray[idx] ?? fallback;
+            })
+            .join('');
+    }
+
 }
